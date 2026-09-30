@@ -13,8 +13,58 @@ var energy: int = 100
 const MAX_ENERGY: int = 100
 
 # --- Время ---
-var day: int = 1          # игровой месяц = 30 дней
-var hour: int = 8         # текущий час, от 6 до 24
+signal time_changed(day: int, hour: int)   # любое движение часов
+signal day_ended()                          # полночь: пора спать
+
+const DAYS_TOTAL: int = 28          # длина игры
+const DAY_START_HOUR: int = 8       # подъём
+const DAY_END_HOUR: int = 24        # полночь: принудительный сон
+const ENERGY_PER_HOUR: int = 2      # уходит за каждый час бодрствования
+const WEEKEND_DAYS: Array = [3, 6, 0]   # 3 = среда, 6 = суббота, 0 = воскресенье
+
+const WORK_START_HOUR: int = 8      # смена в таверне
+const WORK_END_HOUR: int = 14
+const WORK_PAY: int = 20            # черновик экономики; мини-игра будет давать 15–25
+
+var day: int = 1
+var hour: int = DAY_START_HOUR
+
+# День недели: 1 = понедельник … 6 = суббота, 0 = воскресенье. День 1 — понедельник.
+func weekday() -> int:
+ return day % 7
+
+func is_weekend() -> bool:
+ return weekday() in WEEKEND_DAYS
+
+# Можно ли сейчас выйти на смену: рабочий день и ещё утро.
+func can_work() -> bool:
+ return not is_weekend() and hour == WORK_START_HOUR
+
+# Часть суток — для HUD, освещения и музыки.
+func time_of_day() -> String:
+ if hour < 12: return "morning"
+ if hour < 18: return "day"
+ if hour < 22: return "evening"
+ return "night"
+
+# Главная функция: любое действие в игре двигает время ТОЛЬКО через неё.
+func advance_time(hours: int) -> void:
+ for i in hours:
+  hour += 1
+  add_energy(-ENERGY_PER_HOUR)
+  time_changed.emit(day, hour)
+  if hour >= DAY_END_HOUR:
+   day_ended.emit()   # сцена уложит героя спать
+   return
+
+# Заглушка смены: до мини-игры просто отрабатываем 6 часов за фиксированную плату.
+# Возвращает false, если сейчас работать нельзя.
+func work_shift() -> bool:
+ if not can_work():
+  return false
+ advance_time(WORK_END_HOUR - WORK_START_HOUR)
+ add_gold(WORK_PAY)
+ return true
 
 # --- Близость. Ключ — id персонажа, значение — число от 0 до 100.
 # Имена-заглушки, потом замените на настоящие id из ваших данных персонажей.
@@ -56,10 +106,12 @@ func change_affinity(character_id: String, amount: int) -> void:
  affinity[character_id] = clamp(affinity[character_id] + amount, 0, 100)
  affinity_changed.emit(character_id, affinity[character_id])
 
-# Сон: новый день, энергия полная. Логику часов доделаем в шаге 5.
+
+# Сон: новый день, часы и энергия сбрасываются.
 func sleep() -> void:
  day += 1
- hour = 8
+ hour = DAY_START_HOUR
  energy = MAX_ENERGY
  energy_changed.emit(energy)
  day_changed.emit(day)
+ time_changed.emit(day, hour)
