@@ -1,18 +1,22 @@
-[gd_scene format=3 uid="uid://ddvlskqpe36ja"]
+[gd_scene format=3 uid="uid://d158ybhgaq22k"]
 
-[ext_resource type="Script" uid="uid://dhpoyhq1scxiu" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://dhpoyhq1scxiu" path="res://scripts/player.gd" id="1"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_xrivr"]
+[sub_resource type="PlaceholderTexture2D" id="Tex"]
+size = Vector2(16, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape"]
 size = Vector2(14, 22)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
-size = Vector2(14, 22)
+[node name="Player" type="CharacterBody2D" unique_id=602325395 groups=["player"]]
+script = ExtResource("1")
 
-[node name="Player" type="CharacterBody2D" unique_id=1437508487]
-script = ExtResource("1_3vyb7")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=496140456]
+texture = SubResource("Tex")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2081615414]
-texture = SubResource("PlaceholderTexture2D_xrivr")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1554846743]
+shape = SubResource("Shape")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=783097435]
-shape = SubResource("RectangleShape2D_xrivr")
+[node name="Camera2D" type="Camera2D" parent="." unique_id=801375803]
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0

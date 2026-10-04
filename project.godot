@@ -11,13 +11,15 @@ config_version=5
 [application]
 
 config/name="THE_Game"
-run/main_scene="uid://b6pshrbt402cb"
+run/main_scene="res://scenes/locations/room.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
 GameState="*uid://b5qm83paibxym"
+SceneManager="*uid://t58wc3lk3ppe"
+DebugHud="*res://scenes/debug_hud.tscn"
 
 [display]
 
