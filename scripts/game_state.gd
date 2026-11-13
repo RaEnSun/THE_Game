@@ -8,9 +8,10 @@ signal day_changed(new_day: int)
 signal affinity_changed(character_id: String, new_value: int)
 signal time_changed(day: int, hour: int)
 signal day_ended()
+signal flag_changed(flag_name: String, value: bool)
 
 # --- Ресурсы ---
-var gold: int = 20
+var gold: int = 30   # стартовое золото (решено: 30)
 var energy: int = 100
 const MAX_ENERGY: int = 100
 
@@ -28,10 +29,13 @@ const WORK_PAY: int = 20   # черновик экономики
 var day: int = 1
 var hour: int = DAY_START_HOUR
 
-# --- Близость (0..100). Имена-заглушки, заменить на настоящие id. ---
+# --- Близость (0..100). id фаворитов. ---
 var affinity: Dictionary = {
-	"char_1": 0, "char_2": 0, "char_3": 0, "char_4": 0,
+	"rein": 0, "zlat": 0, "witch": 0,
 }
+
+# --- Флаги сюжета: имя -> true/false. Например "zlat_covered". ---
+var flags: Dictionary = {}
 
 # --- Ресурсы: меняем ТОЛЬКО через эти функции ---
 
@@ -63,6 +67,13 @@ func change_affinity(character_id: String, amount: int) -> void:
 		return
 	affinity[character_id] = clamp(affinity[character_id] + amount, 0, 100)
 	affinity_changed.emit(character_id, affinity[character_id])
+
+func set_flag(flag_name: String, value: bool = true) -> void:
+	flags[flag_name] = value
+	flag_changed.emit(flag_name, value)
+
+func has_flag(flag_name: String) -> bool:
+	return flags.get(flag_name, false)
 
 # --- Время ---
 
