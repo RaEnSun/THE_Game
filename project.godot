@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="THE_Game"
-run/main_scene="res://scenes/locations/room.tscn"
+run/main_scene="res://scenes/title.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -22,6 +22,7 @@ SceneManager="*uid://t58wc3lk3ppe"
 DebugHud="*res://scenes/debug_hud.tscn"
 Dialogic="*uid://ds2q0uclmolvu"
 DialogueBridge="*res://scripts/dialogue_bridge.gd"
+DayCycle="*res://scripts/day_cycle.gd"
 
 [dialogic]
 

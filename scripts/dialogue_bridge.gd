@@ -11,6 +11,9 @@ extends Node
 #   goto:square:from_tavern   перейти в локацию ПОСЛЕ конца диалога
 #   work                смена в таверне (если сейчас можно работать)
 #   flag:zlat_covered   поставить флаг (flag:zlat_covered:false — снять)
+#   sleep               лечь спать: новый день + автосохранение (после конца диалога)
+#
+# Эти же команды выполняют предметы на локациях (scenes/interactable.tscn): DialogueBridge.run_command("work").
 #
 # Какой таймлайн играть: dialogues/<npc_id>/day<N>.dtl, если такой файл есть, иначе dialogues/<npc_id>/default.dtl.
 
@@ -62,17 +65,23 @@ func _on_timeline_ended() -> void:
 		return
 	is_active = false
 	_ended_at_ms = Time.get_ticks_msec()
+	var goto: Array = _pending_goto
+	_pending_goto = []
 	dialogue_finished.emit()
-	if not _pending_goto.is_empty():
-		SceneManager.go_to(_pending_goto[0], _pending_goto[1])
-		_pending_goto = []
+	# Если в этот момент заканчивается день (сон, полночь), просыпаемся в комнате, а не идём по goto.
+	if not goto.is_empty() and not DayCycle.is_ending_day:
+		SceneManager.go_to(goto[0], goto[1])
 
 # --- Команды из таймлайна ---
 
 func _on_dialogic_signal(argument: Variant) -> void:
 	if typeof(argument) != TYPE_STRING and typeof(argument) != TYPE_STRING_NAME:
 		return   # словари и прочее — не наши
-	var parts: PackedStringArray = String(argument).strip_edges().split(":")
+	run_command(String(argument))
+
+# Выполнить одну команду (из диалога или от предмета на локации).
+func run_command(argument: String) -> void:
+	var parts: PackedStringArray = argument.strip_edges().split(":")
 	var cmd: String = parts[0].to_lower()
 	match cmd:
 		"affinity":
@@ -86,7 +95,7 @@ func _on_dialogic_signal(argument: Variant) -> void:
 				if n >= 0:
 					GameState.add_gold(n)
 				elif not GameState.spend_gold(-n):
-					push_warning("Не хватает золота для: " + String(argument))
+					push_warning("Не хватает золота для: " + argument)
 			else:
 				_bad(argument, "gold:N")
 		"energy":
@@ -102,12 +111,19 @@ func _on_dialogic_signal(argument: Variant) -> void:
 		"goto":
 			if parts.size() >= 2 and SceneManager.LOCATIONS.has(parts[1]):
 				var spawn: String = parts[2] if parts.size() >= 3 else "default"
-				_pending_goto = [parts[1], spawn]
+				if is_active:
+					_pending_goto = [parts[1], spawn]   # из диалога — после его конца
+				else:
+					SceneManager.go_to(parts[1], spawn)
 			else:
 				_bad(argument, "goto:location:spawn")
 		"work":
-			if not GameState.work_shift():
-				push_warning("Сейчас работать нельзя (не рабочий день или не 8:00).")
+			if GameState.work_shift():
+				GameState.notify("Shift is over.")
+			else:
+				GameState.notify("The shift starts at 8:00 on workdays.")
+		"sleep":
+			DayCycle.go_to_bed()
 		"flag":
 			if parts.size() == 2:
 				GameState.set_flag(parts[1], true)
@@ -116,7 +132,7 @@ func _on_dialogic_signal(argument: Variant) -> void:
 			else:
 				_bad(argument, "flag:name")
 		_:
-			push_warning("Неизвестная команда в диалоге: " + String(argument))
+			push_warning("Неизвестная команда в диалоге: " + argument)
 
 func _bad(argument: Variant, expected: String) -> void:
-	push_warning("Неверная команда в диалоге: \"%s\". Ожидалось: %s" % [String(argument), expected])
+	push_warning("Неверная команда в диалоге: \"%s\". Ожидалось: %s" % [argument, expected])

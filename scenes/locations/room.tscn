@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/location.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/interactable.tscn" id="4"]
 
 [sub_resource type="RectangleShape2D" id="WallH"]
 size = Vector2(640, 8)
@@ -63,6 +64,20 @@ position = Vector2(320, 180)
 
 [node name="from_hall" type="Marker2D" parent="Spawns"]
 position = Vector2(320, 290)
+
+[node name="bed" type="Marker2D" parent="Spawns"]
+position = Vector2(100, 120)
+
+[node name="Objects" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Bed" parent="Objects" instance=ExtResource("4")]
+position = Vector2(100, 80)
+display_name = "Bed"
+prompt_text = "[E] Sleep"
+timeline = "res://dialogues/bed/sleep.dtl"
+color = Color(0.55, 0.6, 0.85, 1)
+size = Vector2(32, 20)
 
 [node name="Player" parent="." instance=ExtResource("3")]
 position = Vector2(320, 180)
