@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/location.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="4"]
 
 [sub_resource type="RectangleShape2D" id="WallH"]
 size = Vector2(1280, 8)
@@ -79,6 +80,15 @@ position = Vector2(1210, 360)
 
 [node name="from_corridor" type="Marker2D" parent="Spawns"]
 position = Vector2(640, 650)
+
+[node name="NPCs" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Rein" parent="NPCs" instance=ExtResource("4")]
+position = Vector2(900, 300)
+npc_id = "rein"
+display_name = "Rein"
+color = Color(0.6, 0.65, 0.75, 1)
 
 [node name="Player" parent="." instance=ExtResource("3")]
 position = Vector2(640, 360)
