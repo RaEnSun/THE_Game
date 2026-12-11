@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/location.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="4"]
 
 [sub_resource type="RectangleShape2D" id="WallH"]
 size = Vector2(640, 8)
@@ -63,6 +64,21 @@ position = Vector2(320, 180)
 
 [node name="from_square" type="Marker2D" parent="Spawns"]
 position = Vector2(70, 180)
+
+[node name="NPCs" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Zlat" parent="NPCs" instance=ExtResource("4")]
+position = Vector2(400, 110)
+npc_id = "zlat"
+display_name = "Zlat"
+color = Color(0.9, 0.75, 0.2, 1)
+
+[node name="Merchant" parent="NPCs" instance=ExtResource("4")]
+position = Vector2(520, 250)
+npc_id = "nt_merchant"
+display_name = "Merchant"
+color = Color(0.4, 0.6, 0.4, 1)
 
 [node name="Player" parent="." instance=ExtResource("3")]
 position = Vector2(320, 180)

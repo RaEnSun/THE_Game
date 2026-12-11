@@ -1,0 +1,4 @@
+(PLACEHOLDER) Go to sleep? The day ends and the game is saved.
+- Sleep
+	[signal arg="sleep"]
+- Not yet
