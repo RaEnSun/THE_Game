@@ -9,7 +9,19 @@ var _active: bool = false   # защита: не срабатывать в пе�
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
-	$Label.text = target_location
+	$Label.text = SceneManager.location_name(target_location)
+	# Временный вид двери: тёмный проём с рамкой вместо жёлтого квадрата.
+	$Visual.color = Color(0.12, 0.08, 0.06, 0.85)
+	var frame: ReferenceRect = ReferenceRect.new()
+	frame.editor_only = false
+	frame.border_color = Color(0.95, 0.75, 0.4, 0.9)
+	frame.border_width = 2.0
+	frame.position = $Visual.position
+	frame.size = $Visual.size
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(frame)
+	$Label.add_theme_color_override("font_outline_color", Color.BLACK)
+	$Label.add_theme_constant_override("outline_size", 3)
 	await get_tree().create_timer(0.4).timeout
 	_active = true
 

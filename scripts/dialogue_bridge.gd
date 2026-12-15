@@ -119,6 +119,7 @@ func run_command(argument: String) -> void:
 				_bad(argument, "goto:location:spawn")
 		"work":
 			if GameState.work_shift():
+				GameState.set_flag("shift_day_%d" % GameState.day)   # для цели в HUD: смена сегодня отработана
 				GameState.notify("Shift is over.")
 			else:
 				GameState.notify("The shift starts at 8:00 on workdays.")

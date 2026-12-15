@@ -1,1 +1,11 @@
-(PLACEHOLDER) rein, day 1 talk. This file plays only on day 1, then default.dtl.
+# DRAFT for the prototype build (written by Claude). Katya: replace with Rein's real rescue scene.
+# Must keep: [signal arg="flag:met_rein"] — the HUD goal moves on after it.
+A knight in a steel mask stands by the fountain. People step aside to let him pass.
+He stops in front of you. Through the slits of the mask you feel him studying you.
+He says that the forest road is not safe for strangers, and that you should keep to the town.
+[signal arg="flag:met_rein"]
+- Thank him.
+	[signal arg="affinity:rein:5"]
+	He gives a short nod. Somehow it feels warmer than it should.
+- Ask who he is.
+	"Rein." Just the name. He turns and walks away.

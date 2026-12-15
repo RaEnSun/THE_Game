@@ -1,0 +1,9 @@
+# DRAFT for the prototype build (written by Claude). Katya: replace with the real scene.
+# Must keep: [signal arg="flag:met_innkeeper"] — the HUD goal moves on after it.
+The innkeeper is a broad, warm woman with round bear ears. She looks you up and down, then smiles.
+She tells you that a bed and a meal here are paid with work. The morning shift is at the counter, from eight to two.
+[signal arg="flag:met_innkeeper"]
+- I'll start right away.
+	She pats your shoulder so hard you almost fall over. The counter is right next to her.
+- Where am I, exactly?
+	"The Hearth, of course." She does not seem to find the question strange. The counter is right next to her.

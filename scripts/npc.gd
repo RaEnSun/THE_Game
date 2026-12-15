@@ -14,6 +14,12 @@ var _player_near: bool = false
 
 func _ready() -> void:
 	$Visual.color = color
+	# Пока нет спрайта: вместо квадрата рисуем фигурку того же цвета.
+	$Visual.hide()
+	var fig: Node2D = preload("res://scripts/figure_drawer.gd").new()
+	fig.body_color = color
+	fig.hair_color = color.darkened(0.45)
+	add_child(fig)
 	$NameLabel.text = display_name if display_name != "" else npc_id
 	prompt.hide()
 	talk_zone.body_entered.connect(_on_body_entered)
@@ -22,7 +28,7 @@ func _ready() -> void:
 	DialogueBridge.dialogue_finished.connect(_update_prompt)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _player_near and event.is_action_pressed("interact") and DialogueBridge.can_talk():
+	if _player_near and event.is_action_pressed("interact") and DialogueBridge.can_talk() and not DayCycle.is_ending_day:
 		get_viewport().set_input_as_handled()
 		DialogueBridge.talk(npc_id, timeline_override)
 

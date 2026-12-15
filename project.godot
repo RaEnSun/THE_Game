@@ -11,6 +11,8 @@ config_version=5
 [application]
 
 config/name="THE_Game"
+config/description="The Hearthstay — prototype build"
+config/version="0.1-prototype"
 run/main_scene="res://scenes/title.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
@@ -23,17 +25,20 @@ DebugHud="*res://scenes/debug_hud.tscn"
 Dialogic="*uid://ds2q0uclmolvu"
 DialogueBridge="*res://scripts/dialogue_bridge.gd"
 DayCycle="*res://scripts/day_cycle.gd"
+Hud="*res://scripts/hud.gd"
 
 [dialogic]
 
 directories/dch_directory={}
 directories/dtl_directory={
 "day1": "res://dialogues/rein/day1.dtl",
-"default": "res://dialogues/nt_innkeeper/default.dtl",
+"default": "res://dialogues/witch/default.dtl",
+"nt_innkeeper/day1": "res://dialogues/nt_innkeeper/day1.dtl",
+"nt_innkeeper/default": "res://dialogues/nt_innkeeper/default.dtl",
 "nt_merchant/default": "res://dialogues/nt_merchant/default.dtl",
 "rein/default": "res://dialogues/rein/default.dtl",
 "sleep": "res://dialogues/bed/sleep.dtl",
-"witch/default": "res://dialogues/witch/default.dtl",
+"test_commands": "res://dialogues/nt_innkeeper/test_commands.dtl",
 "zlat/default": "res://dialogues/zlat/default.dtl"
 }
 layout/style_directory={}

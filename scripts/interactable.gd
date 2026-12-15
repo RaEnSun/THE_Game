@@ -19,6 +19,15 @@ func _ready() -> void:
 	$Visual.size = size
 	$Visual.position = -size / 2
 	$NameLabel.text = display_name
+	# Временная рамка вокруг прямоугольника-заглушки, чтобы предмет читался на полу.
+	var frame: ReferenceRect = ReferenceRect.new()
+	frame.editor_only = false
+	frame.border_color = color.darkened(0.6)
+	frame.border_width = 1.0
+	frame.position = -size / 2
+	frame.size = size
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(frame)
 	prompt.text = prompt_text
 	prompt.hide()
 	body_entered.connect(_on_body_entered)
