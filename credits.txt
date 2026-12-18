@@ -57,3 +57,99 @@ Tytuł: Medieval: Minstrel Dance
 Autor: RandomMind
 Source: https://opengameart.org/content/medieval-minstrel-dance?fbclid=IwY2xjawVVnOJleHRuA2FlbQIxMQBwZG9mA3NydGMGYXBwX2lkATAAAR_MQD4T9XPA-P8ZuEgIdV2FsyX8gvQ9OhJwZt2quwIip9RJWg0HwrYFm8BNQQ_aem_SEbr6DTTG9BXxA6R5NYjVg
 Licencja: CC0
+
+11.
+Miejsce: Menu
+Plik: menu_A.ogg
+Tytuł: Without
+Autor: Alexandr Zhelanov
+Link: https://opengameart.org/content/without
+Licencja: CC-BY 3.0
+
+12.
+Miejsce: Menu
+Plik: menu_B.ogg
+Tytuł: Menu/Town Music
+Autor: Gigawowski
+Link: http://opengameart.org/content/menutown-music
+Licencja: CC-BY 4.0
+
+13.
+Miejsce: Pokój bohatera
+Plik: pokoj_A.ogg
+Tytuł: Loading Screen
+Autor: purrplecat
+Link: https://opengameart.org/content/loading-screen
+Licencja: CC-BY 4.0
+
+14.
+Miejsce: Pokój bohatera
+Plik: pokoj_B.ogg
+Tytuł: Dancing in an Empty House
+Autor: jeffmatthews410
+Link: https://opengameart.org/content/dancing-in-an-empty-house
+Licencja: CC-BY 4.0
+
+15.
+Miejsce: Tawerna
+Plik: tavern_A.ogg
+Tytuł: Haply
+Autor: Yubatake
+Link: https://opengameart.org/content/haply
+Licencja: CC-BY 4.0
+
+16.
+Miejsce: Tawerna
+Plik: tavern_B.ogg
+Tytuł: Inn Music
+Autor: tcarisland
+Link: https://opengameart.org/content/inn-music
+Licencja: CC-BY 4.0
+
+17.
+Miejsce: Targ
+Plik: targ_A.ogg
+Tytuł: "Spinning Tavern" (RPG Orchestral Essentials) - Funny Music
+Autor: InspectorJ
+Link: https://opengameart.org/content/spinning-tavern-rpg-orchestral-essentials-funny-music
+Licencja: CC-BY 4.0
+
+18.
+Miejsce: Targ
+Plik: targ_B.ogg
+Tytuł: Tyhosi Bzzzzzz !!!!
+Autor: Tozan
+Link: https://opengameart.org/content/tyhosi-bzzzzzz
+Licencja: CC0
+
+19.
+Miejsce: Las
+Plik: forest_A.ogg
+Tytuł: Safe Room Theme
+Autor: remaxim
+Link: https://opengameart.org/content/safe-room-theme
+Licencja: CC-BY-SA 3.0  GPL 3.0  GPL 2.0
+
+20.
+Miejsce: Las
+Plik: forest_B.ogg
+Tytuł: Forest Theme
+Autor: Zydro
+Link: https://opengameart.org/content/forest-theme
+Licencja: CC-BY 3.0
+
+21.
+Miejsce: Walka
+Plik: battle_A.ogg
+Tytuł: Lillibullero - simple fantasy song
+Autor: Magnesus
+Link: https://opengameart.org/content/lillibullero-simple-fantasy-song
+Licencja: CC-BY 3.0
+
+22.
+Miejsce: Walka
+Plik: battle_B.wav
+Tytuł: Battle Theme
+Autor: Mega Pixel Music Lab
+Link: http://opengameart.org/content/battle-theme-1
+Licencja: CC-BY 3.0  CC-BY-SA 3.0  GPL 3.0  GPL 2.0
